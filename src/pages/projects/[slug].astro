@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import CaseStudy from "../../components/CaseStudy.astro";
+import { projects, type Project } from "../../data/projects";
+import { profile } from "../../data/profile";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props as { project: Project };
+const lang = "az";
+---
+
+<Base lang={lang} path={`/projects/${project.slug}`} title={`${project.name} · ${profile.name}`} description={project.tagline[lang]}>
+  <CaseStudy project={project} lang={lang} />
+</Base>

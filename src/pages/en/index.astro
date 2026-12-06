@@ -1,0 +1,11 @@
+---
+import Base from "../../layouts/Base.astro";
+import Home from "../../components/Home.astro";
+import { t } from "../../data/i18n";
+import { profile } from "../../data/profile";
+const lang = "en";
+---
+
+<Base lang={lang} path="/" title={`${profile.name} · ${t.role[lang]}`} description={t.heroLead[lang]}>
+  <Home lang={lang} />
+</Base>

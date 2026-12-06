@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Muted ink accent: never a raw saturated colour */
+  --color-accent-50: oklch(0.97 0.012 250);
+  --color-accent-100: oklch(0.93 0.025 250);
+  --color-accent-400: oklch(0.70 0.08 250);
+  --color-accent-500: oklch(0.58 0.10 252);
+  --color-accent-600: oklch(0.49 0.10 254);
+  --color-accent-700: oklch(0.42 0.09 256);
+
+  /* Spring-like easing for micro-interactions */
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+
+  /* Soft, layered, high-blur, low-opacity shadows */
+  --shadow-soft: 0 1px 2px oklch(0.2 0.02 260 / 0.04), 0 4px 12px oklch(0.2 0.02 260 / 0.04), 0 16px 40px -8px oklch(0.2 0.02 260 / 0.06);
+  --shadow-lift: 0 2px 4px oklch(0.2 0.02 260 / 0.04), 0 12px 24px oklch(0.2 0.02 260 / 0.06), 0 32px 64px -12px oklch(0.2 0.02 260 / 0.10);
+}
+
+@utility spring {
+  transition: transform 520ms var(--ease-spring), box-shadow 320ms ease, background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+  &:hover { transform: translateY(-2px); }
+  &:active { transform: translateY(0) scale(0.98); transition-duration: 120ms; }
+}
+
+@utility card-lift {
+  transition: transform 600ms var(--ease-spring), box-shadow 400ms ease, border-color 200ms ease;
+  &:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply bg-zinc-50 font-sans text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-300;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection { @apply bg-accent-100 text-accent-700 dark:bg-accent-700/40 dark:text-accent-50; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-accent-500 rounded-md; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-500;
+  }
+
+  .surface {
+    @apply rounded-3xl border border-zinc-200/70 bg-white/70 dark:border-zinc-800/80 dark:bg-zinc-900/50;
+    box-shadow: var(--shadow-soft);
+  }
+  .dark .surface { box-shadow: 0 1px 0 oklch(1 0 0 / 0.03) inset, 0 16px 40px -12px oklch(0 0 0 / 0.5); }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100/70 px-2.5 py-1 font-mono text-[0.75rem] leading-none text-zinc-600 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-400;
+  }
+
+  .btn-primary {
+    @apply spring inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white;
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-ghost {
+    @apply spring inline-flex items-center gap-2 rounded-full border border-zinc-300/80 px-5 py-2.5 text-sm font-medium text-zinc-700 hover:border-zinc-400 hover:bg-white/60 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-900/60;
+  }
+
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 400ms var(--ease-spring), color 200ms ease;
+  }
+  .link-underline:hover { background-size: 100% 1px; }
+
+  .prose-body p { @apply text-[1.0625rem] leading-[1.75] text-zinc-600 dark:text-zinc-400; }
+  .prose-body p + p { @apply mt-4; }
+}
+
+/* Reveal on scroll (progressive: content visible if JS is off) */
+.js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 700ms ease, transform 900ms var(--ease-spring); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .spring, .card-lift, .link-underline, .js [data-reveal] { transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .spring:hover, .card-lift:hover { transform: none; }
+}
