@@ -35,7 +35,7 @@ export const projects: Project[] = [
       en: "Video lessons, online exams, results and a social space for students, plus management panels for teachers, managers and admins. The Android and iOS app runs on the same API.",
     },
     role: { az: "Full-stack və mobil developer", en: "Full-stack & mobile developer" },
-    period: { az: "20 noyabr 2026-ya qədər", en: "Until 20 Nov 2026" },
+    period: { az: "Sentyabr – 20 noyabr 2026", en: "Sep – 20 Nov 2026" },
     status: { az: "Production", en: "In production" },
     statusTone: "live",
     scopeNote: {
@@ -129,7 +129,7 @@ export const projects: Project[] = [
       en: "Students take timed online exams, watch video lessons and read PDF books. The teacher manages all content from an admin panel.",
     },
     role: { az: "Full-stack developer (tək, sıfırdan)", en: "Full-stack developer (solo, from scratch)" },
-    period: { az: "Davam edir", en: "Ongoing" },
+    period: { az: "Sentyabr 2026 – indiyədək", en: "Sep 2026 – present" },
     status: { az: "İnkişafdadır", en: "In development" },
     statusTone: "progress",
     links: [

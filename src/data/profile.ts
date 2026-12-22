@@ -4,12 +4,12 @@
 export const profile = {
   name: "Arif Ələkbərzadə",
   initials: "AƏ",
-  email: "", // e.g. "name@example.com"
+  email: "yearif689@gmail.com",
   github: "https://github.com/arifalakbarzada",
   linkedin: "", // e.g. "https://www.linkedin.com/in/your-handle"
   location: { az: "", en: "" }, // e.g. { az: "Bakı, Azərbaycan", en: "Baku, Azerbaijan" }
   // Put CV files into /public and set the paths, e.g. "/cv-az.pdf". Empty = button hidden.
-  cv: { az: "", en: "" },
+  cv: { az: "/cv-az.pdf", en: "/cv-en.pdf" },
 };
 
 export const skills = [
